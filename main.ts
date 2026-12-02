@@ -701,8 +701,14 @@ const TOTAL_BUDGET = 25000;
 const PER_PUZZLE_CAP = 3000;
 
 function main() {
-  const inputDir = process.argv[2] || "/input";
-  const outputDir = process.argv[3] || "/output";
+  // Input/output locations: explicit argv first (local testing), then the
+  // process driver's stand-ins for the /input and /output mounts
+  // (MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR, as the house baseline reads
+  // them), then the sandbox mounts themselves.
+  const inputDir =
+    process.argv[2] || process.env.MAKEFUN_INPUT_DIR || "/input";
+  const outputDir =
+    process.argv[3] || process.env.MAKEFUN_OUTPUT_DIR || "/output";
   const budget = { nodes: TOTAL_BUDGET };
   for (let i = 1; i <= 10; i++) {
     const id = "i" + String(i).padStart(3, "0");
